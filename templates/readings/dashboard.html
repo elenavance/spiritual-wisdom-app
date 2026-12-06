@@ -66,7 +66,7 @@
 <h2>{{ app_copy.four_pillars }} · 四柱</h2>
 <div class="pillars">
 {% for pillar in reading.pillars %}
-<article class="pillar"><h3>{{ pillar.name|localize_bazi:app_language_code }}</h3><div class="chinese">{{ pillar.chinese }}</div>
+<article class="pillar" data-reveal data-reveal-stagger><h3>{{ pillar.name|localize_bazi:app_language_code }}</h3><div class="chinese">{{ pillar.chinese }}</div>
 <div class="gold">{{ pillar.stem_element }} · {{ pillar.stem_polarity }}</div>
 {% if pillar.ten_god %}<p><span class="tag">{{ pillar.ten_god }}</span></p><div class="muted">{{ pillar.ten_god_english|localize_bazi:app_language_code }}</div>{% endif %}
 <p>{{ app_copy.branch }} <strong>{{ pillar.branch }}</strong></p><div class="muted">{{ app_copy.hidden_stems }}</div>
@@ -78,7 +78,7 @@
 {% if elements %}
 <section id="five-elements" class="panel" data-reveal>
 <h2>{{ app_copy.five_elements }} · 五行</h2><p class="muted">{{ app_copy.element_counts_note }}</p>
-<div class="grid">{% for element, count in elements.structural_totals.items %}<div class="mini"><strong>{{ element|localize_bazi:app_language_code }}</strong><br>Total: {{ count }}<br><span class="muted">{% for key, pct in elements.structural_percentages.items %}{% if key == element %}{{ pct }}%{% endif %}{% endfor %}</span></div>{% endfor %}</div>
+<div class="grid element-chart" data-reveal data-element-chart>{% for element, count in elements.structural_totals.items %}<div class="mini element-count" data-element-meter><strong>{{ element|localize_bazi:app_language_code }}</strong><br>Total: {{ count }}<br><span class="muted">{% for key, pct in elements.structural_percentages.items %}{% if key == element %}{{ pct }}%<span class="element-meter-track" aria-hidden="true"><span class="element-meter-fill" style="--element-width: {{ pct }}%;"></span></span>{% endif %}{% endfor %}</span></div>{% endfor %}</div>
 <p class="note">{{ elements.method|localize_bazi:app_language_code }}</p>
 </section>
 {% endif %}

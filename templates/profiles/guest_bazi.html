@@ -79,7 +79,7 @@
         <h2>Four Pillars</h2>
         <div class="pillars">
           {% for pillar in result.reading.pillars %}
-            <article class="pillar">
+            <article class="pillar" data-reveal data-reveal-stagger>
               <h3>{{ pillar.name }}</h3>
               <div class="chinese">{{ pillar.chinese }}</div>
               <p>{{ pillar.stem_element }} · {{ pillar.stem_polarity }}</p>
@@ -93,9 +93,9 @@
         {% endif %}
         <h2>Five Elements</h2>
         <p>{{ result.elements.method }}</p>
-        <div class="grid">
+        <div class="grid element-chart" data-reveal data-element-chart>
           {% for element, count in result.elements.structural_totals.items %}
-            <div class="mini"><strong>{{ element }}</strong><br>{{ count }}</div>
+            <div class="mini element-count" data-element-meter><strong>{{ element }}</strong><br>{{ count }}{% for key, pct in result.elements.structural_percentages.items %}{% if key == element %}<br><span class="element-share">{{ pct }}%</span><span class="element-meter-track" aria-hidden="true"><span class="element-meter-fill" style="--element-width: {{ pct }}%;"></span></span>{% endif %}{% endfor %}</div>
           {% endfor %}
         </div>
         <h2>Day Master Reflection</h2>

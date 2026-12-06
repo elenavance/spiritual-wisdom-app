@@ -2,6 +2,11 @@
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const revealSelector = "[data-reveal], .reveal, .reading-dashboard > .panel, .profile-page > .panel";
   const revealItems = [...document.querySelectorAll(revealSelector)];
+  document.querySelectorAll("[data-element-chart]").forEach((chart) => {
+    [...chart.querySelectorAll("[data-element-meter]")].forEach((meter, index) => {
+      meter.style.setProperty("--element-delay", `${Math.min(index, 4) * 65}ms`);
+    });
+  });
   let observer = null;
 
   // Content stays visible without JavaScript, without IntersectionObserver, or

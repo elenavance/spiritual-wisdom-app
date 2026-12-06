@@ -1040,3 +1040,55 @@ html.motion-ready .profile-page > .panel:focus-within {
 }
 .site-main .page-container .panel:not(.life-overview) a { color: #f0d9a3 !important; }
 .site-main .page-container .panel:not(.life-overview) a:hover { color: #fff5df !important; }
+
+/* Chart motion is an enhancement: text counts stay visible and authoritative. */
+.element-count { min-width: 0; }
+.guest-results .element-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: .8rem;
+}
+.element-meter-track {
+  display: block;
+  height: 6px;
+  margin-top: .85rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(211,173,104,.18);
+}
+.element-meter-fill {
+  display: block;
+  width: var(--element-width, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8d3440, #f0d9a3);
+  transform-origin: left center;
+}
+html.motion-ready [data-element-chart] .element-meter-fill {
+  transform: scaleX(0);
+  transition: transform 720ms cubic-bezier(.2,.75,.25,1);
+  transition-delay: var(--element-delay, 0ms);
+}
+html.motion-ready [data-element-chart].is-visible .element-meter-fill {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .page-container .pillars .pillar,
+  .guest-results .pillars .pillar {
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+  .page-container .pillars .pillar:hover,
+  .guest-results .pillars .pillar:hover {
+    transform: translateY(-3px);
+    border-color: rgba(240,217,163,.92) !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,.22), 0 0 22px rgba(211,173,104,.1) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-element-chart] .element-meter-fill {
+    transform: none !important;
+    transition: none !important;
+  }
+}
