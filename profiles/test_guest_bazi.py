@@ -17,6 +17,31 @@ class GuestBaZiTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Calculate My Free BaZi Chart")
 
+    def test_homepage_uses_english_guest_first_copy_by_default(self):
+        response = self.client.get(reverse("profiles:home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "A chart is a starting point. The meaning is yours.")
+        self.assertContains(response, "Try a chart without creating an account")
+
+    def test_chinese_homepage_and_guest_form_use_chinese_copy(self):
+        session = self.client.session
+        session["app_language"] = "zh"
+        session.save()
+
+        home = self.client.get(reverse("profiles:home"))
+        self.assertEqual(home.status_code, 200)
+        self.assertContains(home, "命盘是一个起点，如何理解由你决定。")
+        self.assertContains(home, "无需创建账户即可试算命盘")
+        self.assertContains(home, "主导航")
+        self.assertContains(home, "八字")
+
+        guest = self.client.get(reverse("profiles:guest_bazi"))
+        self.assertEqual(guest.status_code, 200)
+        self.assertContains(guest, "从你知道的资料开始。")
+        self.assertContains(guest, "出生日期")
+        self.assertContains(guest, "出生时间（选填）")
+        self.assertContains(guest, "城市与国家")
+
     def test_guest_can_calculate_once_without_creating_account(self):
         response = self.client.post(
             reverse("profiles:guest_bazi"),
@@ -77,6 +102,14 @@ class GuestBaZiTests(TestCase):
         self.assertContains(response, 'aria-label="Main app navigation"')
         self.assertContains(response, reverse("profiles:guest_bazi"))
         self.assertContains(response, reverse("profiles:buddhist_wisdom"))
+        self.assertContains(response, 'href="#main-content"')
+        self.assertContains(response, 'id="main-content"')
+
+    def test_shared_motion_is_progressive_and_opt_in(self):
+        response = self.client.get(reverse("profiles:home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "js/motion.js")
+        self.assertContains(response, "data-reveal")
 
     def test_buddhist_wisdom_is_public(self):
         response = self.client.get(reverse("profiles:buddhist_wisdom"))

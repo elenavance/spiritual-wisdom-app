@@ -28,7 +28,9 @@
     font-size: .66rem;
     font-weight: 600;
     letter-spacing: .01em;
+    transition: color 180ms ease, background-color 180ms ease, transform 120ms ease;
   }
+  .mobile-bottom-nav a:active { transform: scale(.96); }
   .mobile-bottom-nav a[aria-current="page"] {
     color: #f5dfb0;
     background: rgba(211,173,104,.11);
@@ -37,7 +39,7 @@
     color: #f5dfb0;
     transform: translateY(-1px);
   }
-  .bottom-icon { font-size: 1.25rem; }
+  .bottom-icon { font-size: 1.25rem; transition: transform 180ms ease, color 180ms ease; }
   .guest-bazi-form-panel, .guest-bazi-signup { margin: 0 1rem; }
   .guest-bazi-form .form-field { margin: 0 0 1rem; }
   .guest-bazi-form .form-field label { display: block; margin-bottom: .35rem; color: #f0d9a3; }

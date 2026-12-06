@@ -15,79 +15,9 @@
     <link rel="stylesheet" href="{% static 'css/features.css' %}">
     <link rel="stylesheet" href="{% static 'css/luxury-global.css' %}">
     <link rel="stylesheet" href="{% static 'css/mobile-app.css' %}">
+    <script src="{% static 'js/motion.js' %}" defer></script>
     {% block extra_head %}{% endblock %}
-
-
-
-
-<style id="sw-profile-readings-contrast">
-/* Only the two pages with the contrast problem */
-body:has(a[href="/my-profile/"]) main.site-main .panel,
-body:has(a[href="/my-readings/"]) main.site-main .panel,
-body:has(a[href="/my-profile/"]) main.site-main .pillar,
-body:has(a[href="/my-readings/"]) main.site-main .pillar,
-body:has(a[href="/my-profile/"]) main.site-main .mini,
-body:has(a[href="/my-readings/"]) main.site-main .mini {
-    background: transparent !important;
-    border: 1px solid #c7a76a !important;
-    box-shadow: none !important;
-}
-
-body:has(a[href="/my-profile/"]) main.site-main,
-body:has(a[href="/my-profile/"]) main.site-main *,
-body:has(a[href="/my-readings/"]) main.site-main,
-body:has(a[href="/my-readings/"]) main.site-main * {
-    color: #f4eddf !important;
-}
-
-body:has(a[href="/my-profile/"]) main.site-main h1,
-body:has(a[href="/my-profile/"]) main.site-main h2,
-body:has(a[href="/my-profile/"]) main.site-main h3,
-body:has(a[href="/my-readings/"]) main.site-main h1,
-body:has(a[href="/my-readings/"]) main.site-main h2,
-body:has(a[href="/my-readings/"]) main.site-main h3 {
-    color: #fff1d5 !important;
-}
-
-body:has(a[href="/my-profile/"]) main.site-main a,
-body:has(a[href="/my-readings/"]) main.site-main a,
-body:has(a[href="/my-profile/"]) main.site-main th,
-body:has(a[href="/my-readings/"]) main.site-main th {
-    color: #f0d9a3 !important;
-}
-
-body:has(a[href="/my-profile/"]) main.site-main table,
-body:has(a[href="/my-profile/"]) main.site-main th,
-body:has(a[href="/my-profile/"]) main.site-main td,
-body:has(a[href="/my-readings/"]) main.site-main table,
-body:has(a[href="/my-readings/"]) main.site-main th,
-body:has(a[href="/my-readings/"]) main.site-main td {
-    background: transparent !important;
-    color: #f4eddf !important;
-}
-
-body:has(a[href="/my-profile/"]) header,
-body:has(a[href="/my-profile/"]) header *,
-body:has(a[href="/my-readings/"]) header,
-body:has(a[href="/my-readings/"]) header * {
-    color: revert !important;
-}
-</style>
-
-
-
-
-
-<style id="sw-remove-duplicate-inner-header">
-/* Hide only the duplicate header inside the page content.
-   Preserve the main luxury navigation at the top of the site. */
-main .page-container > header,
-main .page-container header {
-    display: none !important;
-}
-</style>
-
-</head>
+    </head>
 <body>
     <div class="luxury-background" aria-hidden="true">
         <div class="background-orb orb-one"></div>
@@ -95,6 +25,7 @@ main .page-container header {
         <div class="background-seal">道</div>
     </div>
 
+    <a class="skip-link" href="#main-content">{{ app_copy.skip_to_content }}</a>
     <header class="luxury-header">
         <a class="brand-lockup" href="{% url 'profiles:home' %}" aria-label="Spiritual Wisdom home">
             <span class="brand-seal">道</span>
@@ -125,6 +56,7 @@ main .page-container header {
                     <option value="en" {% if request.session.app_language == 'en' or not request.session.app_language %}selected{% endif %}>EN</option>
                     <option value="zh" {% if request.session.app_language == 'zh' %}selected{% endif %}>&#31616;&#20307;&#20013;&#25991;</option>
                 </select>
+                <button type="submit" class="language-submit">Apply</button>
             </form>
             {% if user.is_authenticated %}
                 <form method="post" action="{% url 'accounts:logout' %}" class="header-logout">
@@ -143,7 +75,7 @@ main .page-container header {
         </div>
     {% endif %}
 
-    <main class="site-main">
+    <main id="main-content" class="site-main" tabindex="-1">
         {% block content %}{% endblock %}
     </main>
 
@@ -155,51 +87,31 @@ main .page-container header {
         <p class="footer-copyright">© {% now "Y" %} Spiritual Wisdom</p>
     </footer>
 
-    <nav class="mobile-bottom-nav" aria-label="Main app navigation">
+    <nav class="mobile-bottom-nav" aria-label="{{ app_copy.main_navigation }}">
         <a href="{% url 'profiles:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>
-            <span class="bottom-icon" aria-hidden="true">⌂</span><span>Dashboard</span>
+            <span class="bottom-icon" aria-hidden="true">⌂</span><span>{{ app_copy.home }}</span>
         </a>
         <a href="{% url 'profiles:features' %}" {% if request.resolver_match.url_name == 'features' %}aria-current="page"{% endif %}>
-            <span class="bottom-icon" aria-hidden="true">✧</span><span>Explore</span>
+            <span class="bottom-icon" aria-hidden="true">✧</span><span>{{ app_copy.features }}</span>
         </a>
-        <a href="{% url 'profiles:guest_bazi' %}" {% if request.resolver_match.url_name == 'guest_bazi' %}aria-current="page"{% endif %}>
-            <span class="bottom-icon" aria-hidden="true">☯</span><span>BaZi</span>
-        </a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'readings:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>
+                <span class="bottom-icon" aria-hidden="true">☯</span><span>{{ app_copy.readings }}</span>
+            </a>
+        {% else %}
+            <a href="{% url 'profiles:guest_bazi' %}" {% if request.resolver_match.url_name == 'guest_bazi' %}aria-current="page"{% endif %}>
+                <span class="bottom-icon" aria-hidden="true">☯</span><span>{{ app_copy.bazi }}</span>
+            </a>
+        {% endif %}
         <a href="{% url 'profiles:buddhist_wisdom' %}" {% if request.resolver_match.url_name == 'buddhist_wisdom' %}aria-current="page"{% endif %}>
-            <span class="bottom-icon" aria-hidden="true">☸</span><span>Wisdom</span>
+            <span class="bottom-icon" aria-hidden="true">☸</span><span>{{ app_copy.wisdom }}</span>
         </a>
-        <a href="{% if user.is_authenticated %}{% url 'profiles:edit_profile' %}{% else %}{% url 'accounts:login' %}{% endif %}">
-            <span class="bottom-icon" aria-hidden="true">♙</span><span>Profile</span>
+        <a href="{% if user.is_authenticated %}{% url 'profiles:edit_profile' %}{% else %}{% url 'accounts:login' %}{% endif %}" {% if request.resolver_match.url_name == 'edit_profile' or request.resolver_match.url_name == 'login' or request.resolver_match.url_name == 'signup' %}aria-current="page"{% endif %}>
+            <span class="bottom-icon" aria-hidden="true">♙</span><span>{{ app_copy.profile }}</span>
         </a>
     </nav>
 
     <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const items = document.querySelectorAll(
-            ".site-main section, .feature-card, .auth-card, .master-panel"
-        );
-
-        if ("IntersectionObserver" in window) {
-            const observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.08 });
-
-            items.forEach(function (item) {
-                item.classList.add("scroll-reveal");
-                observer.observe(item);
-            });
-        } else {
-            items.forEach(function (item) {
-                item.classList.add("is-visible");
-            });
-        }
-    });
-
     if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
             navigator.serviceWorker.register("/service-worker.js").catch(function () {});

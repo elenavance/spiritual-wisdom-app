@@ -2,6 +2,7 @@
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .forms import SignupForm
@@ -22,8 +23,17 @@ def signup_view(request):
 
 
 def login_view(request):
+    next_url = request.POST.get("next") or request.GET.get("next", "")
+    safe_next_url = ""
+    if next_url and url_has_allowed_host_and_scheme(
+        url=next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        safe_next_url = next_url
+
     if request.user.is_authenticated:
-        return redirect("profiles:edit_profile")
+        return redirect(safe_next_url or "profiles:edit_profile")
 
     form = AuthenticationForm(request, data=request.POST or None)
     form.fields["username"].label = "Email address"
@@ -34,9 +44,13 @@ def login_view(request):
 
     if request.method == "POST" and form.is_valid():
         login(request, form.get_user())
-        return redirect("profiles:edit_profile")
+        return redirect(safe_next_url or "profiles:edit_profile")
 
-    return render(request, "accounts/login.html", {"form": form})
+    return render(
+        request,
+        "accounts/login.html",
+        {"form": form, "next": safe_next_url},
+    )
 
 
 @require_POST

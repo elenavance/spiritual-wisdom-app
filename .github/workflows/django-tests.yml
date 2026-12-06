@@ -36,6 +36,14 @@ jobs:
           ALLOWED_HOSTS: "localhost,127.0.0.1,testserver"
         run: python manage.py check
 
+      - name: Check migration files are up to date
+        env:
+          DEBUG: "False"
+          SECRET_KEY: "ci-only-not-a-production-secret"
+          SECURE_SSL_REDIRECT: "False"
+          ALLOWED_HOSTS: "localhost,127.0.0.1,testserver"
+        run: python manage.py makemigrations --check --dry-run
+
       - name: Run automated tests
         env:
           DEBUG: "False"

@@ -110,3 +110,21 @@ class GuestBaZiForm(forms.Form):
         required=False,
         widget=forms.TextInput(attrs={"placeholder": "City and country"}),
     )
+
+    def __init__(self, *args, language="en", **kwargs):
+        super().__init__(*args, **kwargs)
+        if language == "zh":
+            self.fields["birth_date"].label = "出生日期"
+            self.fields["birth_time"].label = "出生时间（选填）"
+            self.fields["birth_time"].help_text = (
+                "如要查看完整四柱，请填写当地出生时间；若不清楚，可留空并省略时柱。"
+            )
+            self.fields["gender"].label = "性别（选填）"
+            self.fields["gender"].choices = [
+                ("", "不愿透露"),
+                ("female", "女性"),
+                ("male", "男性"),
+                ("other", "其他"),
+            ]
+            self.fields["birth_place"].label = "出生地点（选填）"
+            self.fields["birth_place"].widget.attrs["placeholder"] = "城市与国家"

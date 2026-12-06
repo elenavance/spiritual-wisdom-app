@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero reveal">
+<section class="hero reveal" data-reveal>
   <p class="eyebrow">{{ app_copy.features_eyebrow }}</p>
   <h1>{{ app_copy.features_title }}<br><span class="gold">{{ app_copy.features_title_gold }}</span></h1>
   <p>{{ app_copy.features_intro }}</p>
@@ -10,7 +10,7 @@
   <p class="eyebrow">{{ app_copy.explore_path }}</p>
   <h2>{{ app_copy.discover_features }}</h2>
   <div class="feature-grid">
-    <article class="feature-card">
+    <article class="feature-card" data-reveal data-reveal-stagger>
       <span class="feature-symbol">☯</span>
       <h3>{{ app_copy.personal_readings }}</h3>
       <p>{{ app_copy.personal_readings_copy }}</p>
@@ -21,7 +21,7 @@
       {% endif %}
     </article>
 
-    <article class="feature-card">
+    <article class="feature-card" data-reveal data-reveal-stagger>
       <span class="feature-symbol">♡</span>
       <h3>{{ app_copy.love_compatibility }}</h3>
       <p>{{ app_copy.love_compatibility_copy }}</p>
@@ -32,7 +32,7 @@
       {% endif %}
     </article>
 
-    <article class="feature-card">
+    <article class="feature-card" data-reveal data-reveal-stagger>
       <span class="feature-symbol">✧</span>
       <h3>{{ app_copy.lucky_color_number }}</h3>
       <p>{{ app_copy.lucky_color_number_copy }}</p>
@@ -43,7 +43,7 @@
       {% endif %}
     </article>
 
-    <article class="feature-card">
+    <article class="feature-card" data-reveal data-reveal-stagger>
       <span class="feature-symbol">朋</span>
       <h3>{{ app_copy.reading_friends }}</h3>
       <p>{{ app_copy.reading_friends_copy }}</p>
@@ -54,14 +54,14 @@
       {% endif %}
     </article>
 
-    <article class="feature-card">
+    <article class="feature-card" data-reveal data-reveal-stagger>
       <span class="feature-symbol">☸</span>
       <h3>Buddhist Wisdom</h3>
       <p>Explore foundational Buddhist teachings, mindful living, compassion and reflection.</p>
       <a href="{% url 'profiles:buddhist_wisdom' %}">Explore Buddhist Wisdom →</a>
     </article>
 
-    <article class="feature-card">
+    <article class="feature-card" data-reveal data-reveal-stagger>
       <span class="feature-symbol">✦</span>
       <h3>{{ app_copy.more_discover }}</h3>
       <p>{{ app_copy.more_discover_copy }}</p>
@@ -70,7 +70,7 @@
   </div>
 </section>
 
-<section class="section disclaimer reveal">
+<section class="section disclaimer reveal" data-reveal>
   <h3>{{ app_copy.thoughtful_perspective }}</h3>
   <p>{{ app_copy.features_disclaimer }}</p>
 </section>

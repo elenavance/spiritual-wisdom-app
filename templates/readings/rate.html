@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Rate your experience — Spiritual Wisdom{% endblock %}
+{% block content %}
+<section class="hero reveal">
+  <p class="eyebrow">YOUR VOICE MATTERS</p>
+  <h1>Share your experience.</h1>
+  <p>Your feedback helps us make Spiritual Wisdom more thoughtful and useful.</p>
+</section>
+<section class="section reveal">
+  <div class="master-panel feedback-panel">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="luxury-button" type="submit">Submit rating</button>
+    </form>
+    <p><a href="{% url 'readings:reviews_list' %}">Read community reviews</a></p>
+  </div>
+</section>
+{% endblock %}

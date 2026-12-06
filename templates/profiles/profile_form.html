@@ -1,19 +1,18 @@
 {% extends "base.html" %}
 {% load localization %}
 {% block content %}
-
-<main>
+<div class="page-container profile-page">
 <h1>{{ app_copy.my_birth_profile }}</h1>
 <p class="intro">{{ app_copy.birth_profile_intro }}</p>
 {% if messages %}{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}{% endif %}
-<section class="panel">
+<section class="panel" data-reveal>
 <h2>{{ app_copy.birth_details }}</h2>
 <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{{ app_copy.save_birth_profile }}</button></form>
 </section>
 {% if reading %}
 
 {% if reading and interpretation %}
-<section class="panel life-overview">
+<section class="panel life-overview" data-reveal>
   <p class="eyebrow">{{ app_copy.personal_guide }}</p>
   <h2>{{ app_copy.overall_life_reading }}</h2>
   <p class="overview-intro">
@@ -169,6 +168,5 @@
 <section class="panel"><h2>{{ app_copy.calculation_notes }}</h2>{% for warning in reading.warnings %}<p class="note">{{ warning|localize_bazi:app_language_code }}</p>{% endfor %}<p class="note">{{ reading.calculation_note|localize_bazi:app_language_code }}</p></section>
 {% endif %}
 {% endif %}
-</main>
-<footer>Spiritual Wisdom · Traditional cultural learning and reflection</footer>
+</div>
 {% endblock %}

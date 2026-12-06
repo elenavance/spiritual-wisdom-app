@@ -88,7 +88,10 @@ def guest_bazi(request):
 
     used = request.session.get("guest_bazi_used", False)
     result = request.session.get("guest_bazi_result")
-    form = GuestBaZiForm(request.POST or None)
+    form = GuestBaZiForm(
+        request.POST or None,
+        language=request.session.get("app_language", "en"),
+    )
 
     if request.method == "POST":
         if used:

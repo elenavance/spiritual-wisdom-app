@@ -10,17 +10,13 @@ mimetypes.add_type("application/manifest+json", ".webmanifest")
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "dev-only-key-replace-before-deployment",
-)
+SECRET_KEY = os.getenv("SECRET_KEY", "").strip()
+if not SECRET_KEY and DEBUG:
+    SECRET_KEY = "dev-only-key-replace-before-deployment"
 
-if not DEBUG and (
-    not SECRET_KEY
-    or SECRET_KEY == "dev-only-key-replace-before-deployment"
-):
+if not DEBUG and not SECRET_KEY:
     raise RuntimeError(
         "Set a secure SECRET_KEY environment variable when DEBUG=False."
     )
@@ -138,7 +134,7 @@ if not DEBUG:
     )
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "0"))
+    SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "31536000"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = (
         os.getenv("SECURE_HSTS_INCLUDE_SUBDOMAINS", "False").lower() == "true"
     )

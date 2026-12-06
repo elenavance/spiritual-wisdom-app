@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Community reviews — Spiritual Wisdom{% endblock %}
+{% block content %}
+<section class="hero reveal">
+  <p class="eyebrow">COMMUNITY VOICES</p>
+  <h1>Community reviews</h1>
+  {% if review_count %}
+    <p>{{ average }} out of 5 from {{ review_count }} review{{ review_count|pluralize }}.</p>
+  {% else %}
+    <p>Be the first to share your experience.</p>
+  {% endif %}
+  <a class="luxury-button" href="{% url 'readings:submit_rating' %}">Leave a review</a>
+</section>
+<section class="section">
+  {% for rating in ratings %}
+    <article class="panel">
+      <h2>{{ rating.stars }} / 5 — {{ rating.get_reading_type_display }}</h2>
+      {% if rating.nickname %}<p class="eyebrow">{{ rating.nickname }}</p>{% endif %}
+      {% if rating.comment %}<p>{{ rating.comment }}</p>{% endif %}
+      <p class="muted">{{ rating.created_at|date:"N j, Y" }}</p>
+    </article>
+  {% empty %}
+    <p>No reviews have been published yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}
