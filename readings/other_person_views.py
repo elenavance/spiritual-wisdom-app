@@ -1,10 +1,8 @@
 ﻿from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-from lunar_python import Solar
-
 from profiles.forms import BirthProfileForm
 from profiles.models import BirthProfile
-from profiles.services.bazi import calculate_birth_reading
+from profiles.services.bazi import build_eight_char, calculate_birth_reading
 from profiles.services.elements import analyze_five_elements
 from profiles.services.chart_analysis import build_chart_analysis
 
@@ -21,25 +19,16 @@ def test_another_person(request):
     if request.method == "POST" and form.is_valid():
         profile = form.save(commit=False)
 
-        reading = calculate_birth_reading(profile)
+        eight_char = build_eight_char(profile)
+        reading = calculate_birth_reading(profile, eight_char=eight_char)
         birth_time = profile.birth_time
-
-        solar = Solar.fromYmdHms(
-            profile.birth_date.year,
-            profile.birth_date.month,
-            profile.birth_date.day,
-            birth_time.hour if birth_time else 12,
-            birth_time.minute if birth_time else 0,
-            birth_time.second if birth_time else 0,
-        )
-        eight_char = solar.getLunar().getEightChar()
         include_hour = bool(birth_time)
 
         elements = analyze_five_elements(
             eight_char,
             include_hour=include_hour,
         )
-        analysis = build_chart_analysis(profile)
+        analysis = build_chart_analysis(profile, eight_char=eight_char)
 
         context.update({
             "profile": profile,

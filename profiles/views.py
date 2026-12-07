@@ -2,11 +2,9 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
-from lunar_python import Solar
-
 from .forms import BirthProfileForm, GuestBaZiForm
 from .models import BirthProfile
-from .services.bazi import calculate_birth_reading
+from .services.bazi import build_eight_char, calculate_birth_reading
 from .services.elements import analyze_five_elements
 from .services.strength import analyze_day_master_strength
 from .services.useful_elements import analyze_useful_elements
@@ -39,18 +37,9 @@ def edit_profile(request):
     interpretation = None
 
     if profile.pk and profile.birth_date:
-        reading = calculate_birth_reading(profile)
+        eight_char = build_eight_char(profile)
+        reading = calculate_birth_reading(profile, eight_char=eight_char)
         birth_time = profile.birth_time
-
-        solar = Solar.fromYmdHms(
-            profile.birth_date.year,
-            profile.birth_date.month,
-            profile.birth_date.day,
-            birth_time.hour if birth_time else 12,
-            birth_time.minute if birth_time else 0,
-            birth_time.second if birth_time else 0,
-        )
-        eight_char = solar.getLunar().getEightChar()
         include_hour = bool(birth_time)
 
         elements = analyze_five_elements(
@@ -109,18 +98,9 @@ def guest_bazi(request):
                 birth_place=data["birth_place"],
                 gender=data["gender"],
             )
-            reading = calculate_birth_reading(profile)
+            eight_char = build_eight_char(profile)
+            reading = calculate_birth_reading(profile, eight_char=eight_char)
             birth_time = data["birth_time"]
-            solar = Solar.fromYmdHms(
-                data["birth_date"].year,
-                data["birth_date"].month,
-                data["birth_date"].day,
-                birth_time.hour if birth_time else 12,
-                birth_time.minute if birth_time else 0,
-                birth_time.second if birth_time else 0,
-            )
-            eight_char = solar.getLunar().getEightChar()
-            eight_char.setSect(2)
             include_hour = bool(birth_time)
             elements = analyze_five_elements(
                 eight_char, include_hour=include_hour

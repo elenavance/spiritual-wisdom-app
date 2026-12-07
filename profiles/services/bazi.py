@@ -50,7 +50,26 @@ CONTROLS = {
     "Fire": "Metal", "Metal": "Wood",
 }
 
-BAZI_DAY_PILLAR_SECT = 2
+BAZI_DAY_PILLAR_SECT = 2  # Day Pillar changes at civil midnight, not 23:00.
+
+
+def build_eight_char(profile):
+    """Build every chart with the same explicit day-boundary convention."""
+    if not profile or not getattr(profile, "birth_date", None):
+        raise ValueError("A birth date is required to calculate a reading.")
+
+    birth_date = profile.birth_date
+    birth_time = getattr(profile, "birth_time", None)
+    hour = birth_time.hour if birth_time else 12
+    minute = birth_time.minute if birth_time else 0
+    second = birth_time.second if birth_time else 0
+
+    eight_char = Solar.fromYmdHms(
+        birth_date.year, birth_date.month, birth_date.day,
+        hour, minute, second,
+    ).getLunar().getEightChar()
+    eight_char.setSect(BAZI_DAY_PILLAR_SECT)
+    return eight_char
 
 
 def ten_god_for_stem(day_master_stem, other_stem):
@@ -221,25 +240,15 @@ def _get_annual_influences(day_master, start_year=None, count=10):
     }
 
 
-def calculate_birth_reading(profile):
+def calculate_birth_reading(profile, eight_char=None):
     if not profile or not profile.birth_date:
         raise ValueError("A birth date is required to calculate a reading.")
 
     birth_date = profile.birth_date
-    birth_time = profile.birth_time
+    birth_time = getattr(profile, "birth_time", None)
     time_is_known = birth_time is not None
-
-    hour = birth_time.hour if time_is_known else 12
-    minute = birth_time.minute if time_is_known else 0
-    second = birth_time.second if time_is_known else 0
-
-    solar = Solar.fromYmdHms(
-        birth_date.year, birth_date.month, birth_date.day,
-        hour, minute, second,
-    )
-    lunar = solar.getLunar()
-    eight_char = lunar.getEightChar()
-    eight_char.setSect(BAZI_DAY_PILLAR_SECT)
+    eight_char = eight_char or build_eight_char(profile)
+    lunar = eight_char.getLunar()
     day_master = eight_char.getDayGan()
 
     pillar_data = [

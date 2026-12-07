@@ -9,9 +9,9 @@
 {% block content %}
 <div class="sw-home">
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-hero-grid">
+    <div class="home-hero-grid" data-reveal>
       <div class="home-hero-copy">
-        <p class="home-eyebrow"><span aria-hidden="true">✦</span> {{ app_copy.landing_eyebrow }}</p>
+        <p class="home-eyebrow">{{ app_copy.landing_eyebrow }}</p>
         <h1 id="home-title">{{ app_copy.landing_headline }}</h1>
         <p class="home-lede">{{ app_copy.landing_subtitle }}</p>
 
@@ -32,21 +32,35 @@
         </ul>
       </div>
 
-      <figure class="home-reflection-card">
-        <div class="home-orbit-art" aria-hidden="true">
-          <span class="home-orbit-ring home-orbit-ring-outer"></span>
-          <span class="home-orbit-ring home-orbit-ring-inner"></span>
-          <span class="home-orbit-center">道</span>
-          <span class="home-element home-element-wood">WOOD</span>
-          <span class="home-element home-element-fire">FIRE</span>
-          <span class="home-element home-element-earth">EARTH</span>
-          <span class="home-element home-element-metal">METAL</span>
-          <span class="home-element home-element-water">WATER</span>
+      <figure class="home-reflection-card" data-reveal>
+        <div class="home-ink-scene">
+          <img src="{% static 'images/wang-yuanqi-streams-mountains.jpg' %}"
+               alt="Chinese ink landscape by Wang Yuanqi, ca. 1710, from The Metropolitan Museum of Art">
+          <div class="home-scene-mat" aria-hidden="true"></div>
+          <div class="home-orbit-art" aria-hidden="true">
+            <svg class="home-orbit-drawing" viewBox="0 0 360 360" focusable="false">
+              <circle cx="180" cy="180" r="144"></circle>
+              <circle cx="180" cy="180" r="103"></circle>
+              <path d="M180 36a144 144 0 0 1 137 100M317 224a144 144 0 0 1-137 100M43 224a144 144 0 0 1 0-88M80 61a144 144 0 0 1 100-25"></path>
+              <path d="M180 77v62m89 41h-62m-27 103v-62m-89-41h62m27-103v62"></path>
+            </svg>
+            <span class="home-orbit-center">道</span>
+            <span class="home-element home-element-wood"><b>木</b><small>Wood</small></span>
+            <span class="home-element home-element-fire"><b>火</b><small>Fire</small></span>
+            <span class="home-element home-element-earth"><b>土</b><small>Earth</small></span>
+            <span class="home-element home-element-metal"><b>金</b><small>Metal</small></span>
+            <span class="home-element home-element-water"><b>水</b><small>Water</small></span>
+          </div>
+          <div class="home-zodiac-row" aria-label="The twelve Chinese zodiac signs">
+            <span>子</span><span>丑</span><span>寅</span><span>卯</span><span>辰</span><span>巳</span>
+            <span>午</span><span>未</span><span>申</span><span>酉</span><span>戌</span><span>亥</span>
+          </div>
+          <span class="home-art-seal" aria-hidden="true">道</span>
         </div>
         <figcaption>
           <span class="reflection-card-label">{{ app_copy.landing_art_label }}</span>
           <blockquote>{{ app_copy.landing_art_quote }}</blockquote>
-          <span class="reflection-card-footer">{{ app_copy.landing_art_footer }}</span>
+          <span class="reflection-card-footer">Wang Yuanqi · Streams and Mountains without End · The Met, ca. 1710</span>
         </figcaption>
       </figure>
     </div>
@@ -59,21 +73,21 @@
       <h2 id="home-methods-title">{{ app_copy.landing_methods_title }}</h2>
     </div>
     <div class="home-method-grid">
-      <a class="home-method-card" href="{% url 'profiles:guest_bazi' %}">
+      <a class="home-method-card" data-reveal-stagger href="{% url 'profiles:guest_bazi' %}">
         <span class="method-index">01</span>
         <span class="method-symbol" aria-hidden="true">生肖</span>
         <h3>{{ app_copy.landing_method_zodiac }}</h3>
         <p>{{ app_copy.landing_method_zodiac_copy }}</p>
         <span class="method-link">{{ app_copy.landing_primary }} <span aria-hidden="true">↗</span></span>
       </a>
-      <a class="home-method-card home-method-featured" href="{% url 'profiles:guest_bazi' %}">
+      <a class="home-method-card home-method-featured" data-reveal-stagger href="{% url 'profiles:guest_bazi' %}">
         <span class="method-index">02</span>
         <span class="method-symbol" aria-hidden="true">四柱</span>
         <h3>{{ app_copy.landing_method_bazi }}</h3>
         <p>{{ app_copy.landing_method_bazi_copy }}</p>
         <span class="method-link">{{ app_copy.landing_primary }} <span aria-hidden="true">↗</span></span>
       </a>
-      <a class="home-method-card" href="{% url 'profiles:guest_bazi' %}">
+      <a class="home-method-card" data-reveal-stagger href="{% url 'profiles:guest_bazi' %}">
         <span class="method-index">03</span>
         <span class="method-symbol" aria-hidden="true">五行</span>
         <h3>{{ app_copy.landing_method_elements }}</h3>
@@ -89,15 +103,15 @@
       <h2 id="home-how-title">{{ app_copy.landing_steps_title }}</h2>
     </div>
     <ol class="home-steps">
-      <li>
+      <li data-reveal-stagger>
         <span class="step-number">01</span>
         <div><h3>{{ app_copy.landing_step_one }}</h3><p>{{ app_copy.landing_step_one_copy }}</p></div>
       </li>
-      <li>
+      <li data-reveal-stagger>
         <span class="step-number">02</span>
         <div><h3>{{ app_copy.landing_step_two }}</h3><p>{{ app_copy.landing_step_two_copy }}</p></div>
       </li>
-      <li>
+      <li data-reveal-stagger>
         <span class="step-number">03</span>
         <div><h3>{{ app_copy.landing_step_three }}</h3><p>{{ app_copy.landing_step_three_copy }}</p></div>
       </li>

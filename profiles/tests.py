@@ -7,7 +7,8 @@ from lunar_python import Solar
 
 from profiles.forms import BirthProfileForm
 from profiles.models import validate_birth_timezone
-from profiles.services.bazi import calculate_birth_reading
+from profiles.services.bazi import build_eight_char, calculate_birth_reading
+from profiles.services.chart_analysis import build_chart_analysis
 
 
 class CalendarBoundaryTests(SimpleTestCase):
@@ -82,6 +83,37 @@ class CalendarBoundaryTests(SimpleTestCase):
 
         self.assertEqual(pillars["Day"], "己卯")
         self.assertEqual(pillars["Hour"], "甲子")
+
+    def test_every_analysis_uses_the_same_explicit_midnight_chart(self):
+        from profiles.services.elements import analyze_five_elements
+
+        profile = SimpleNamespace(
+            birth_date=date(2024, 1, 15),
+            birth_time=time(23, 30),
+            birth_place="Jakarta, Indonesia",
+        )
+        chart = build_eight_char(profile)
+        reading = calculate_birth_reading(profile, eight_char=chart)
+        analysis = build_chart_analysis(profile, eight_char=chart)
+        elements = analyze_five_elements(chart, include_hour=True)
+
+        day_pillar = next(
+            pillar for pillar in reading["pillars"]
+            if pillar["name"] == "Day"
+        )
+        self.assertEqual(chart.getSect(), 2)
+        self.assertEqual(reading["day_master"]["stem"], day_pillar["stem"])
+        self.assertEqual(
+            reading["day_master"]["element"],
+            analysis["strength"]["day_master_element"],
+        )
+        self.assertEqual(
+            reading["day_master"]["element"],
+            analysis["interpretation"]["day_master_element"],
+        )
+        self.assertEqual(elements["elements"], [
+            "Wood", "Fire", "Earth", "Metal", "Water",
+        ])
 
     def test_missing_birth_time_omits_hour_pillar(self):
         profile = SimpleNamespace(

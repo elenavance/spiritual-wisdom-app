@@ -20,8 +20,8 @@
   </p>
 
   <div class="overview-summary">
-    <div><span class="overview-label">{{ "Day Master"|localize_bazi:app_language_code }}</span>
-      <strong>{{ reading.day_master.stem }} · {{ reading.day_master.element }}</strong></div>
+    <div><span class="overview-label">{{ "Day Master · Day stem"|localize_bazi:app_language_code }}</span>
+      <strong>{{ reading.day_master.stem }} · {{ reading.day_master.element|localize_bazi:app_language_code }}</strong></div>
     <div><span class="overview-label">{{ "Preliminary chart assessment"|localize_bazi:app_language_code }}</span>
       <strong>{{ strength.label|localize_bazi:app_language_code }}</strong></div>
     <div><span class="overview-label">{{ "Birth time"|localize_bazi:app_language_code }}</span>
@@ -70,8 +70,9 @@
 <div class="grid">
 <div class="mini"><span class="muted">{{ "Birth date"|localize_bazi:app_language_code }}</span><br><strong>{{ reading.birth_date }}</strong></div>
 <div class="mini"><span class="muted">{{ "Chinese zodiac"|localize_bazi:app_language_code }}</span><br><strong>{{ reading.zodiac.chinese }} · {{ reading.zodiac.english }}</strong></div>
-<div class="mini"><span class="muted">Day Master</span><br><strong>{{ reading.day_master.stem }} · {{ reading.day_master.element }}</strong><br>{{ reading.day_master.polarity }}</div>
+<div class="mini"><span class="muted">{{ "Day Master · Day stem"|localize_bazi:app_language_code }}</span><br><strong>{{ reading.day_master.stem }} · {{ reading.day_master.element|localize_bazi:app_language_code }}</strong><br>{{ reading.day_master.polarity|localize_bazi:app_language_code }}</div>
 </div>
+<p class="note">{{ "The Day Master element comes from the Heavenly Stem in the Day Pillar; the chart-wide Five Element counts may differ."|localize_bazi:app_language_code }}</p>
 {% if not reading.birth_time_known %}<p class="note">{{ app_copy.birth_time_not_supplied }}</p>{% endif %}
 </section>
 
@@ -93,7 +94,8 @@
 </section>
 {% if elements %}
 <section class="panel">
-<h2>{{ app_copy.five_elements }}</h2><p class="muted">{{ app_copy.element_counts_note }}</p>
+<h2>{{ "Five Elements across the chart"|localize_bazi:app_language_code }}</h2><p class="muted">{{ app_copy.element_counts_note }}</p>
+<p class="note">{{ "These are chart-wide occurrence counts; they do not determine the Day Master or establish favorable elements by themselves."|localize_bazi:app_language_code }}</p>
 <div class="grid">
 {% for element, count in elements.structural_totals.items %}<div class="mini"><strong>{{ element|localize_bazi:app_language_code }}</strong><br>{{ "Total:"|localize_bazi:app_language_code }} {{ count }}<br><span class="muted">{% for key, pct in elements.structural_percentages.items %}{% if key == element %}{{ pct }}%{% endif %}{% endfor %}</span></div>{% endfor %}
 </div>

@@ -7,31 +7,18 @@ from profiles.models import BirthProfile
 from profiles.services.bazi import (
     CONTROLS,
     GENERATES,
+    build_eight_char,
     calculate_birth_reading,
 )
 from profiles.services.chart_analysis import build_chart_analysis
-
-from lunar_python import Solar
 
 from .elements_compatibility import describe_element_relationship
 
 
 def _build_person_chart(profile):
-    reading = calculate_birth_reading(profile)
-
-    birth_time = profile.birth_time
-    solar = Solar.fromYmdHms(
-        profile.birth_date.year,
-        profile.birth_date.month,
-        profile.birth_date.day,
-        birth_time.hour if birth_time else 12,
-        birth_time.minute if birth_time else 0,
-        birth_time.second if birth_time else 0,
-    )
-    eight_char = solar.getLunar().getEightChar()
-    eight_char.setSect(2)
-
-    analysis = build_chart_analysis(profile)
+    eight_char = build_eight_char(profile)
+    reading = calculate_birth_reading(profile, eight_char=eight_char)
+    analysis = build_chart_analysis(profile, eight_char=eight_char)
 
     return {
         "profile": profile,

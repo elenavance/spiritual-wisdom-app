@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load localization %}
 {% block title %}Free Guest BaZi Reading — Spiritual Wisdom{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/home-redesign.css' %}">
@@ -70,10 +71,11 @@
             <h3>{{ result.reading.zodiac.chinese }} · {{ result.reading.zodiac.english }}</h3>
             <p>Birth date: {{ result.reading.birth_date }}</p>
           </article>
-          <article class="overview-card">
-            <span>DAY MASTER</span>
+          <article class="overview-card day-master-card">
+            <span>{{ "Day Master · Day stem"|localize_bazi:app_language_code }}</span>
             <h3>{{ result.reading.day_master.stem }}</h3>
-            <p>{{ result.reading.day_master.polarity }} {{ result.reading.day_master.element }}</p>
+            <p>{{ "Day Master element:"|localize_bazi:app_language_code }} <strong>{{ result.reading.day_master.element|localize_bazi:app_language_code }}</strong> · {{ result.reading.day_master.polarity|localize_bazi:app_language_code }}</p>
+            <p>{{ "Read from the Heavenly Stem in the Day Pillar."|localize_bazi:app_language_code }}</p>
           </article>
         </div>
         <h2>Four Pillars</h2>
@@ -91,8 +93,8 @@
         {% if not result.reading.birth_time_known %}
           <p class="note">No birth time was entered. The Hour Pillar is omitted, so this chart contains three pillars rather than all four.</p>
         {% endif %}
-        <h2>Five Elements</h2>
-        <p>{{ result.elements.method }}</p>
+        <h2>{{ "Five Elements across the chart"|localize_bazi:app_language_code }}</h2>
+        <p>{{ "These counts describe all visible stems, branches and hidden stems. They do not answer what the Day Master element is."|localize_bazi:app_language_code }}</p>
         <div class="grid element-chart" data-reveal data-element-chart>
           {% for element, count in result.elements.structural_totals.items %}
             <div class="mini element-count" data-element-meter><strong>{{ element }}</strong><br>{{ count }}{% for key, pct in result.elements.structural_percentages.items %}{% if key == element %}<br><span class="element-share">{{ pct }}%</span><span class="element-meter-track" aria-hidden="true"><span class="element-meter-fill" style="--element-width: {{ pct }}%;"></span></span>{% endif %}{% endfor %}</div>
@@ -110,12 +112,19 @@
         {% endfor %}
         <p class="overview-disclaimer">{{ result.interpretation.disclaimer }}</p>
         <p class="note guest-one-time">{{ app_copy.guest_one_time_note }}</p>
+        <p class="note chart-method-note">{{ result.elements.method }}</p>
       </div>
       <div class="master-panel guest-create-account">
         <h2>Keep your chart and continue exploring</h2>
         <p>Create an account to save your birth profile, return to your readings and explore more features.</p>
         <a class="home-button home-button-primary" href="{% url 'accounts:signup' %}">Create My Account <span aria-hidden="true">→</span></a>
       </div>
+      <div class="reading-finish-sentinel" data-reading-finish aria-hidden="true"></div>
+      <aside class="reading-finish-popover" data-reading-finish-notice hidden aria-label="Reading completion actions">
+        <div role="status" aria-live="polite"><strong>You’ve reached the end of your reading</strong><span>Keep the reflections that feel useful; leave the rest.</span></div>
+        <a href="{% url 'accounts:signup' %}">Save my chart</a>
+        <button type="button" data-dismiss-reading-finish aria-label="Dismiss reading reminder">×</button>
+      </aside>
     </section>
   {% elif used %}
     <section class="section">

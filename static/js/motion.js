@@ -1,6 +1,6 @@
 (() => {
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const revealSelector = "[data-reveal], .reveal, .reading-dashboard > .panel, .profile-page > .panel";
+  const revealSelector = "[data-reveal], [data-reveal-stagger], .reveal, .reading-dashboard > .panel, .profile-page > .panel";
   const revealItems = [...document.querySelectorAll(revealSelector)];
   document.querySelectorAll("[data-element-chart]").forEach((chart) => {
     [...chart.querySelectorAll("[data-element-meter]")].forEach((meter, index) => {
@@ -41,6 +41,35 @@
       observer?.unobserve(item);
     });
   }
+
+  const finishNotice = document.querySelector("[data-reading-finish-notice]");
+  const finishSentinel = document.querySelector("[data-reading-finish]");
+  // Keep the fixed notice outside the main/footer stacking contexts so it
+  // remains both visible and clickable at the bottom of a long reading.
+  if (finishNotice) document.body.appendChild(finishNotice);
+  if (finishNotice && finishSentinel && "IntersectionObserver" in window) {
+    const finishObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      finishNotice.hidden = false;
+      requestAnimationFrame(() => finishNotice.classList.add("is-visible"));
+      finishObserver.disconnect();
+    }, { threshold: 0.1 });
+    finishObserver.observe(finishSentinel);
+  } else if (finishNotice) {
+    // Older browsers without IntersectionObserver still receive the completion
+    // prompt; reduced-motion users get the same notice without its transition.
+    finishNotice.hidden = false;
+    finishNotice.classList.add("is-visible");
+  }
+
+  document.querySelectorAll("[data-dismiss-reading-finish]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const notice = button.closest("[data-reading-finish-notice]");
+      if (!notice) return;
+      notice.classList.remove("is-visible");
+      window.setTimeout(() => { notice.hidden = true; }, reduceMotion ? 0 : 220);
+    });
+  });
 
   // The submit event only fires after native required-field validation passes.
   // This feedback is progressive enhancement; the form still submits normally.

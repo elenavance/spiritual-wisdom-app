@@ -3,10 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Avg, Count
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
-from lunar_python import Solar
-
 from profiles.models import BirthProfile
-from profiles.services.bazi import calculate_birth_reading
+from profiles.services.bazi import build_eight_char, calculate_birth_reading
 from profiles.services.chart_analysis import build_chart_analysis
 from profiles.services.elements import analyze_five_elements
 
@@ -22,19 +20,10 @@ def dashboard(request):
         messages.info(request, "Add your birth details to view your readings.")
         return redirect("profiles:edit_profile")
 
-    reading = calculate_birth_reading(profile)
-    analysis = build_chart_analysis(profile)
+    eight_char = build_eight_char(profile)
+    reading = calculate_birth_reading(profile, eight_char=eight_char)
+    analysis = build_chart_analysis(profile, eight_char=eight_char)
     birth_time = profile.birth_time
-    solar = Solar.fromYmdHms(
-        profile.birth_date.year,
-        profile.birth_date.month,
-        profile.birth_date.day,
-        birth_time.hour if birth_time else 12,
-        birth_time.minute if birth_time else 0,
-        birth_time.second if birth_time else 0,
-    )
-    eight_char = solar.getLunar().getEightChar()
-    eight_char.setSect(2)
     elements = analyze_five_elements(
         eight_char,
         include_hour=bool(birth_time),

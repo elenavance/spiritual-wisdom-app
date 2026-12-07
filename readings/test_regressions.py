@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, time
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
@@ -73,6 +73,42 @@ class ReadingsRegressionTests(TestCase):
         response = self.client.get(reverse("readings:dashboard"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Four Pillars")
+
+    def test_secondary_readings_reuse_the_same_day_master_chart(self):
+        BirthProfile.objects.create(
+            user=self.user,
+            birth_date=date(2024, 1, 15),
+            birth_time=time(23, 30),
+        )
+        self.client.force_login(self.user)
+        form_data = {
+            "display_name": "Another person",
+            "gender": "female",
+            "birth_date": "2024-01-15",
+            "birth_time": "23:30",
+            "birth_place": "",
+            "birth_timezone": "",
+        }
+
+        compatibility = self.client.post(
+            reverse("readings:love_compatibility"), form_data
+        )
+        self.assertEqual(compatibility.status_code, 200)
+        for person in ("your_chart", "partner_chart"):
+            chart = compatibility.context[person]
+            self.assertEqual(
+                chart["reading"]["day_master"]["element"],
+                chart["analysis"]["strength"]["day_master_element"],
+            )
+
+        other_person = self.client.post(
+            reverse("readings:test_another_person"), form_data
+        )
+        self.assertEqual(other_person.status_code, 200)
+        self.assertEqual(
+            other_person.context["reading"]["day_master"]["element"],
+            other_person.context["strength"]["day_master_element"],
+        )
 
     def test_login_honors_local_next_destination(self):
         response = self.client.post(

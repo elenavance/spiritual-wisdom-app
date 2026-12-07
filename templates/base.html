@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="{% static 'css/mobile-app.css' %}">
     <script src="{% static 'js/motion.js' %}" defer></script>
     {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/craft-theme.css' %}">
     </head>
 <body>
     <div class="luxury-background" aria-hidden="true">
@@ -80,7 +81,7 @@
     </main>
 
     <footer class="luxury-footer">
-        <div class="footer-ornament">✦ ────────── ☯ ────────── ✦</div>
+        <div class="footer-ornament">五行 · 四柱 · 十二生肖</div>
         <p class="footer-brand">SPIRITUAL WISDOM</p>
         <p>{{ app_copy.brand_tagline }}</p>
         <p class="footer-disclaimer">{{ app_copy.brand_disclaimer }}</p>
@@ -157,7 +158,13 @@
     "Submit Feedback": "\u63d0\u4ea4\u53cd\u9988",
     "VIP Membership": "VIP\u4f1a\u5458",
     "View membership": "\u67e5\u770b\u4f1a\u5458\u670d\u52a1",
-    "Spiritual Wisdom": "\u7075\u6027\u667a\u6167"
+    "Spiritual Wisdom": "\u7075\u6027\u667a\u6167",
+    "You’ve reached the end of your reading": "\u60a8\u5df2\u9605\u8bfb\u5b8c\u672c\u6b21\u547d\u76d8\u89e3\u8bfb",
+    "Keep the reflections that feel useful; leave the rest.": "\u7559\u4e0b\u5bf9\u60a8\u6709\u542f\u53d1\u7684\u5185\u5bb9\uff0c\u5176\u4f59\u90e8\u5206\u53ef\u81ea\u884c\u53d6\u820d\u3002",
+    "Save my chart": "\u4fdd\u5b58\u6211\u7684\u547d\u76d8",
+    "Review my chart": "\u67e5\u770b\u6211\u7684\u547d\u76d8",
+    "Dismiss reading reminder": "\u5173\u95ed\u9605\u8bfb\u63d0\u793a",
+    "Reading completion actions": "\u9605\u8bfb\u5b8c\u6210\u64cd\u4f5c"
   };
 
   function translateTextNodes(root) {
@@ -188,6 +195,13 @@
       } else {
         element.textContent = translations[key];
       }
+    });
+
+    root.querySelectorAll("[aria-label], [title]").forEach(function (element) {
+      ["aria-label", "title"].forEach(function (attribute) {
+        const key = element.getAttribute(attribute);
+        if (translations[key]) element.setAttribute(attribute, translations[key]);
+      });
     });
   }
 
