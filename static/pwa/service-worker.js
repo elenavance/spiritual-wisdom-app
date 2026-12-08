@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "spiritual-wisdom-shell-v2";
+﻿const CACHE_NAME = "spiritual-wisdom-shell-v3";
 const OFFLINE_URL = "/offline/";
 const APP_ICON_URL = "/static/pwa/icon.svg";
 const STATIC_PREFIX = "/static/";

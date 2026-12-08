@@ -83,6 +83,11 @@ def guest_bazi(request):
     )
 
     if request.method == "POST":
+        if request.POST.get("action") == "new-reading":
+            request.session.pop("guest_bazi_result", None)
+            request.session.pop("guest_bazi_used", None)
+            return redirect("profiles:guest_bazi")
+
         if used:
             messages.info(
                 request,

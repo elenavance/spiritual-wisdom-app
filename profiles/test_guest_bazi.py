@@ -59,6 +59,52 @@ class GuestBaZiTests(TestCase):
         self.assertIn("guest_bazi_result", self.client.session)
         self.assertFalse(self.client.session.get("_auth_user_id"))
 
+    def test_guest_can_explicitly_clear_and_replace_the_current_reading(self):
+        url = reverse("profiles:guest_bazi")
+        first = self.client.post(
+            url,
+            {
+                "birth_date": "1990-05-17",
+                "birth_time": "08:30",
+                "gender": "female",
+                "birth_place": "Jakarta, Indonesia",
+            },
+        )
+        self.assertEqual(first.status_code, 200)
+        first_day_master = self.client.session["guest_bazi_result"]["reading"]["day_master"]
+
+        refreshed = self.client.get(url)
+        self.assertContains(refreshed, "Your BaZi Overview")
+        self.assertEqual(
+            self.client.session["guest_bazi_result"]["reading"]["day_master"],
+            first_day_master,
+        )
+
+        cleared = self.client.post(
+            url, {"action": "new-reading"}, follow=True
+        )
+        self.assertEqual(cleared.status_code, 200)
+        self.assertContains(cleared, "Calculate My Free BaZi Chart")
+        self.assertNotContains(cleared, "Your BaZi Overview")
+        self.assertNotIn("guest_bazi_result", self.client.session)
+        self.assertFalse(self.client.session.get("guest_bazi_used"))
+
+        replacement = self.client.post(
+            url,
+            {
+                "birth_date": "2000-01-01",
+                "birth_time": "12:00",
+                "gender": "",
+                "birth_place": "",
+            },
+        )
+        self.assertEqual(replacement.status_code, 200)
+        self.assertContains(replacement, "Your BaZi Overview")
+        self.assertNotEqual(
+            self.client.session["guest_bazi_result"]["reading"]["day_master"],
+            first_day_master,
+        )
+
     def test_guest_cannot_submit_a_second_calculation_in_same_session(self):
         url = reverse("profiles:guest_bazi")
         payload = {

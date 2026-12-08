@@ -62,9 +62,17 @@
 
   {% if result %}
     <section class="section guest-results" aria-labelledby="guest-results-title">
-      <div class="panel life-overview">
-        <p class="eyebrow">YOUR GUEST CHART</p>
-        <h2 id="guest-results-title">Your BaZi Overview</h2>
+        <div class="panel life-overview">
+          <p class="eyebrow">YOUR GUEST CHART</p>
+        <div class="guest-reading-heading">
+          <h2 id="guest-results-title">Your BaZi Overview</h2>
+          <form method="post" class="guest-reset-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="new-reading">
+            <button type="submit" class="guest-reset-button">{{ app_copy.guest_reset }} <span aria-hidden="true">↺</span></button>
+            <small>{{ app_copy.guest_reset_note }}</small>
+          </form>
+        </div>
         <div class="overview-grid">
           <article class="overview-card">
             <span>CHINESE ZODIAC</span>
@@ -81,7 +89,7 @@
         <h2>Four Pillars</h2>
         <div class="pillars">
           {% for pillar in result.reading.pillars %}
-            <article class="pillar" data-reveal data-reveal-stagger>
+            <article class="pillar pillar-element-{{ pillar.stem_element|lower }}" data-reveal data-reveal-stagger>
               <h3>{{ pillar.name }}</h3>
               <div class="chinese">{{ pillar.chinese }}</div>
               <p>{{ pillar.stem_element }} · {{ pillar.stem_polarity }}</p>
@@ -104,7 +112,7 @@
         <p>{{ result.strength.label }}</p>
         <p>{{ result.interpretation.strength_note }}</p>
         {% for section in result.interpretation.sections %}
-          <article class="overview-card">
+          <article class="overview-card" data-reveal-stagger>
             <h3>{{ section.title }}</h3>
             <p>{{ section.summary }}</p>
             <p class="reflection-prompt">{{ section.reflection }}</p>
@@ -130,7 +138,13 @@
     <section class="section">
       <div class="master-panel">
         <h2>Your free guest calculation has been used</h2>
-        <p>Create an account to save a personal profile and continue exploring Spiritual Wisdom.</p>
+        <p>Create an account to save a birth profile and continue exploring Spiritual Wisdom.</p>
+        <form method="post" class="guest-reset-form guest-reset-form-standalone">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="new-reading">
+          <button type="submit" class="guest-reset-button">{{ app_copy.guest_reset }} <span aria-hidden="true">↺</span></button>
+          <small>{{ app_copy.guest_reset_note }}</small>
+        </form>
         <a class="home-button home-button-primary" href="{% url 'accounts:signup' %}">Create My Account <span aria-hidden="true">→</span></a>
       </div>
     </section>

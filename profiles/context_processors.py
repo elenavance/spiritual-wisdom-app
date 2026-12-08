@@ -140,6 +140,18 @@ COPY["zh"].update({
     "guest_submit_pending": "正在准备你的命盘…",
 })
 
+COPY["en"].update({
+    "guest_reset": "Start a new reading",
+    "guest_reset_note": "This replaces the current guest chart in this browser session.",
+    "guest_one_time_note": "One guest chart is shown at a time in this browser session. Start a new reading to replace it; the chart is not saved to a member profile.",
+})
+
+COPY["zh"].update({
+    "guest_reset": "开始新的命理解读",
+    "guest_reset_note": "此操作会替换当前浏览器会话中的访客命盘。",
+    "guest_one_time_note": "此浏览器会话一次显示一张访客命盘。开始新的解读即可替换当前命盘；命盘不会保存到会员档案。",
+})
+
 def app_language(request):
     language = request.session.get("app_language", "en")
     if language not in COPY:
